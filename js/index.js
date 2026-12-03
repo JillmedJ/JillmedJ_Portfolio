@@ -141,7 +141,55 @@ testimonialSlideshow.addEventListener("mouseleave", () => {
 
 
 
+// ===============================
+// PROJECTS — Bygg korten från data.js
+// ===============================
+// Korten skrivs inte längre i index.html. De byggs här från listan "projects" i data.js,
+// så att ett nytt projekt bara behöver läggas till som data.
+// Den här koden måste ligga FÖRE bildspelet nedan, som räknar korten med querySelectorAll.
 
+// Ikonen är densamma på alla kort. Därför ligger den här en gång i stället för i datan.
+const projectIcon = `
+  <svg class="icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+       fill="none" stroke="currentColor" stroke-width="2"
+       stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M10.5 22H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.706.706l3.588 3.588A2.4 2.4 0 0 1 20 8v6" />
+    <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+    <path d="m14 20 2 2 4-4" />
+  </svg>`;
+
+// Bygger HTML-koden för ETT kort utifrån ett projekt-objekt.
+// index är kortets plats i listan (0, 1, 2 ...). Bara det första kortet (index 0) får klassen "active",
+// så att bara ett kort syns från början. Det rättar buggen där två kort var aktiva.
+function createProjectCard(project, index) {
+    // Villkorsoperatorn ? : fungerar som en kort if/else: "om index är 0, annars".
+    const activeClass = index === 0 ? " active" : "";
+
+    // ${ } i en template literal (backticks) stoppar in värdet från objektet i texten.
+    return `
+    <div class="project-slide${activeClass}">
+      <article class="card card--project flow-whole project-card">
+        <img src="${project.image}" alt="${project.imageAlt}" />
+        <h3 class="project-title flex-gap flex-center">
+          ${projectIcon}
+          ${project.title}
+        </h3>
+        <p class="text-center card-lead">${project.paragraph}</p>
+        <a href="${project.link}" class="cta margin-bottom" role="button">${project.linkText}</a>
+      </article>
+    </div>`;
+}
+
+// Behållaren för bildspelet, där korten ska in.
+const projectsContainer = document.querySelector(".projects-slideshow");
+
+// map() går igenom varje projekt och gör om det till HTML med createProjectCard (som Select i C#/LINQ).
+// join("") sätter ihop alla kortens HTML till en enda lång text.
+const projectCardsHtml = projects.map(createProjectCard).join("");
+
+// "afterbegin" lägger korten FÖRST i behållaren, före pilarna och prickarna som redan finns där.
+// Datan kommer från vår egen fil, så det är säkert att stoppa in den som HTML.
+projectsContainer.insertAdjacentHTML("afterbegin", projectCardsHtml);
 
 
 // ===============================

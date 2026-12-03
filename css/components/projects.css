@@ -4,7 +4,7 @@
    – Text, tagline, container
 ========================================= */
 .project-card.flow-whole {
-  gap: var(--space-sm);
+  gap: var(--space-md);
   /* mindre avstånd mellan element */
 }
 
@@ -13,14 +13,6 @@
   max-width: 55ch; /* ch är en typografisk enhet som alltså ger 1ch per teckenbredd.*/
   margin: 0 auto var(--space-sm);
   text-align: center;
-}
-
-.project-slide {
-  display: none;
-}
-
-.project-slide.active {
-  display: block;
 }
 
 .project-card img {
@@ -53,6 +45,7 @@
 
   padding: 1rem;
   /* mindre padding än default */
+  height: 100%;
 }
 
 /* =========================================
@@ -67,6 +60,7 @@
   font-weight: 600;
   padding: 0.6rem 1rem;
   text-align: center;
+  justify-content: center; /* Rubriken är en flexbox (.flex-gap), så text-align räcker inte för att centrera ikon och text */
 
   background-color: var(--pink-400); /* Bakgrundsfärg */
   overflow: hidden; /* Viktigt: klipper innehållet så att hörnen blir runda */
@@ -115,6 +109,7 @@ PROJECTS SLIDESHOW
 
 /* Slideshow wrapper */
 .projects-slideshow {
+  display: grid;
   position: relative;
   /* gör att pilarna kan placeras absolut */
   max-width: 100%;
@@ -127,13 +122,14 @@ PROJECTS SLIDESHOW
 
 /* Varje slide (döljs som standard) */
 .project-slide {
-  display: none;
-  /* JS visar en åt gången */
+  display: block;
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
 
 /* Aktiv slide */
 .project-slide.active {
-  display: block;
+  visibility: visible;
 }
 
 /* =========================================
