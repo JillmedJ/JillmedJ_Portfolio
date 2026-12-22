@@ -38,3 +38,24 @@ const projects = [
     //     linkText: "Upptäck projektet när det släpps"
     // },
 ]
+
+// Kurserna i utbildningen Systemutvecklare .NET, i tidsordning.
+// Status (Klar, Pågår, Kommer) står inte här, den räknas ut från datumen i index.js.
+// points är ett tal, så att poängen kan summeras.
+// Datumen skrivs ÅÅÅÅ-MM-DD (ISO 8601), så att de går att jämföra.
+const courses = [
+
+    { name: "Objektorienterad programmering med C#", points: 40, start: "2026-01-12", end: "2026-03-06" },
+    { name: "Databasutveckling", points: 30, start: "2026-03-09", end: "2026-04-17" },
+    { name: "Dynamiska webbapplikationer", points: 50, start: "2026-04-20", end: "2026-06-26" },
+    { name: "Agil systemutveckling", points: 20, start: "2026-08-24", end: "2026-09-18" },
+    { name: "Affärsmannaskap", points: 10, start: "2026-09-21", end: "2026-10-02" },
+    { name: "Programmering med C# .NET", points: 40, start: "2026-10-05", end: "2026-11-27" },
+    { name: "Testdriven utveckling", points: 20, start: "2026-11-30", end: "2026-12-25" },
+    { name: "Windows applikationsutveckling", points: 30, start: "2026-12-28", end: "2027-02-05" },
+    { name: "Molntjänster och publiceringsverktyg", points: 20, start: "2027-02-08", end: "2027-03-05" },
+    { name: "LIA 1", points: 60, start: "2027-03-08", end: "2027-05-28" },
+    { name: "LIA 2", points: 60, start: "2027-08-30", end: "2027-11-19" },
+    { name: "Examensarbete", points: 20, start: "2027-11-22", end: "2027-12-17" }
+    
+];
