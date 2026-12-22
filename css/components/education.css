@@ -17,15 +17,57 @@
   text-align: center;
 }
 
+/* Rutan högst upp i varje utbildning, samma stil som namnrutan i hero */
+.education-head {
+  padding: 1.25rem 1.5rem;
+  border-radius: var(--border-radius-md);
+  background: var(--pink-600);
+  color: var(--yellow-100);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+.education-head h3 {
+  color: var(--text-accent);
+  font-family: "Great Vibes", cursive;
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3vw, 2.4rem); /* minst, önskad, störst */
+  line-height: 1.2;
+}
+
+/* Till exempel "190 av 400 poäng klara" */
+.course-points {
+  margin-top: 0.75rem;
+  color: var(--yellow-300);
+  font-weight: bold;
+}
+/* Stapeln: den gula delen är --done bred, resten är mörkrosa */
+.course-points::after {
+  content: "";
+  display: block;
+  height: 10px;
+  margin-top: 0.5rem;
+  border-radius: 5px;
+  background:
+    linear-gradient(var(--yellow-300), var(--yellow-300)) no-repeat 0 0 /
+      calc(var(--done, 0) * 100%) 100%,
+    var(--pink-800);
+}
+
 @media (min-width: 900px) {
   .education-grid {
     grid-template-columns: 1fr 1fr; /* två lika breda kolumner */
+  }
+  .education-column {
+    display: grid;
+    grid-row: span 2; /* varje kolumn använder två rader: rutan och listan */
+    grid-template-rows: subgrid; /* låna raderna av .education-grid, så att rutorna blir lika höga */
+    row-gap: 0; /* luften mellan rutan och listan finns redan i listans marginal */
   }
 }
 
 .course-list {
   position: relative;
   list-style: none;
+  width: 100%;
   max-width: 800px;
   margin: 1.5rem auto;
   padding: 0 1rem 0 2.5rem; /* plats för linjen till vänster */

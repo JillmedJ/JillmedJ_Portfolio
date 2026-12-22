@@ -368,6 +368,24 @@ function createCourseItem(course) {
 const courseList = document.querySelector(".course-list");
 courseList.innerHTML = courses.map(createCourseItem).join("");
 
+// ----- Klara poäng -----
+// Summerar poängen i en lista med kurser. Motsvarar Sum(c => c.Points) i C#.
+function sumPoints(list) {
+    return list.reduce((sum, course) => sum + course.points, 0); // 0 = startvärdet
+}
+
+// filter motsvarar Where i C#: behåll bara de klara kurserna.
+const doneCourses = courses.filter(course => getCourseStatus(course) === "Klar");
+
+const donePoints = sumPoints(doneCourses);
+const totalPoints = sumPoints(courses);
+
+const coursePoints = document.querySelector(".course-points");
+coursePoints.textContent = `${donePoints} av ${totalPoints} poäng klara`;
+
+// Andelen klara poäng, 0 till 1, skickas till CSS som --done. 190 / 400 = 0,475
+coursePoints.style.setProperty("--done", donePoints / totalPoints);
+
 // ----- Korten glider in -----
 // IntersectionObserver säger till när en kurs syns på skärmen.
 // -30% = räkna inte de nedersta 30 %, så att rörelsen startar där man tittar.
