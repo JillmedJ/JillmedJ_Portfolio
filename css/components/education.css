@@ -138,39 +138,13 @@
     transform: translateY(-10px);
   }
 }
-
-/* Pausknappen */
-.course-pause {
-  align-self: center;
-  padding: 0.5rem 1rem;
-  border: none;
-  border-radius: var(--border-radius-md);
-  background: var(--pink-500);
-  color: var(--color-white);
-  font: inherit;
-  font-weight: bold;
-  cursor: pointer;
+/* Rörelsen är avstängd med knappen i menyn (klassen sitter på <html>) */
+.no-motion .course-card,
+.no-motion .course-bubble {
+  animation: none;
+  transition: none;
 }
-.course-pause:focus-visible {
-  outline-color: var(--pink-900); /* den gula ramen syns dåligt här */
-}
-
-/* Klassen "paused" sätts av knappen */
-.education.paused .course-card,
-.education.paused .course-bubble {
-  animation-play-state: paused;
-}
-
-/* Den som har valt mindre rörelse på sin dator */
-@media (prefers-reduced-motion: reduce) {
-  .course-card,
-  .current .course-card,
-  .course-bubble {
-    animation: none;
-    transition: none;
-  }
-  .course-card {
-    opacity: 1;
-    transform: none;
-  }
+.no-motion .course-card {
+  opacity: 1; /* korten visas direkt, utan att glida in */
+  transform: none;
 }

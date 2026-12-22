@@ -123,7 +123,7 @@ document.querySelector(".testimonial-slideshow").addEventListener("touchend", (e
 // TESTIMONIALS — Auto‑rotation (var 6:e sekund)
 // ===============================
 
-let testimonialAutoSlide = setInterval(nextTestimonial, 6000);
+let testimonialAutoSlide = setInterval(autoNextTestimonial, 6000);
 
 // ===============================
 // TESTIMONIALS — Hover pause
@@ -136,7 +136,7 @@ testimonialSlideshow.addEventListener("mouseenter", () => {
 });
 
 testimonialSlideshow.addEventListener("mouseleave", () => {
-    testimonialAutoSlide = setInterval(nextTestimonial, 6000);
+    testimonialAutoSlide = setInterval(autoNextTestimonial, 6000);
 });
 
 
@@ -301,7 +301,7 @@ document.querySelector(".projects-slideshow").addEventListener("touchend", (e) =
 // PROJECTS — Auto-rotation (var 6:e sekund)
 // ===============================
 
-let projectAutoSlide = setInterval(nextProject, 6000);
+let projectAutoSlide = setInterval(autoNextProject, 6000);
 
 // ===============================
 // PROJECTS — Hover pause
@@ -314,7 +314,7 @@ projectsSlideshow.addEventListener("mouseenter", () => {
 });
 
 projectsSlideshow.addEventListener("mouseleave", () => {
-    projectAutoSlide = setInterval(nextProject, 6000);
+    projectAutoSlide = setInterval(autoNextProject, 6000);
 });
 
 
@@ -415,17 +415,43 @@ new ResizeObserver(updateCourseGradient).observe(courseList);
 
 
 
+// ===============================
+// RÖRELSE PÅ/AV — knappen i menyn
+// ===============================
+const motionButton = document.querySelector(".motion-toggle");
 
-// ----- Pausknappen -----
-const educationSection = document.querySelector(".education");
-const pauseButton = document.querySelector(".course-pause");
+// Är rörelsen avstängd? Klassen sitter på <html>, så att den når hela sidan.
+function isMotionOff() {
+    return document.documentElement.classList.contains("no-motion");
+}
 
-// Pågår ingen kurs rör sig ingenting, och då behövs ingen knapp.
-pauseButton.hidden = !document.querySelector(".course-item.current");
+// Sätter på (true) eller stänger av (false) rörelsen och byter namn på knappen.
+function setMotion(isOn) {
+    document.documentElement.classList.toggle("no-motion", !isOn);
 
-pauseButton.addEventListener("click", () => {
-    // toggle() lägger till klassen om den saknas och tar bort den om den finns.
-    // Svaret är true om klassen finns efteråt.
-    const isPaused = educationSection.classList.toggle("paused");
-    pauseButton.textContent = isPaused ? "Starta rörelsen" : "Pausa rörelsen";
+    const label = isOn ? "Pausa rörelser" : "Starta rörelser";
+    motionButton.setAttribute("aria-label", label); // för skärmläsaren
+    motionButton.title = label;                     // syns när man håller musen över
+
+    // Byter den synliga texten bredvid ikonen
+    motionButton.querySelector(".motion-word").textContent = isOn ? "Paus" : "Start";
+}
+
+// Bildspelen byter bara automatiskt när rörelsen är på. Pilar och prickar fungerar alltid.
+function autoNextTestimonial() {
+    if (!isMotionOff()) nextTestimonial();
+}
+function autoNextProject() {
+    if (!isMotionOff()) nextProject();
+}
+
+// Startläget: det sparade valet gäller. Finns inget, följer vi datorns inställning.
+const savedMotion = localStorage.getItem("motion"); // "on", "off" eller null
+const prefersLessMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+setMotion(savedMotion ? savedMotion === "on" : !prefersLessMotion);
+
+motionButton.addEventListener("click", () => {
+    const turnOn = isMotionOff(); // var den av ska den på, och tvärtom
+    setMotion(turnOn);
+    localStorage.setItem("motion", turnOn ? "on" : "off");
 });

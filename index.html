@@ -148,6 +148,49 @@
                 </span>
               </a>
             </li>
+
+            <li>
+              <button
+                type="button"
+                class="motion-toggle"
+                aria-label="Pausa rörelser"
+                title="Pausa rörelser"
+              >
+                <!-- ICON pause: visas när rörelsen är på -->
+                <svg
+                  class="icon icon-pause"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="14" y="3" width="5" height="18" rx="1" />
+                  <rect x="5" y="3" width="5" height="18" rx="1" />
+                </svg>
+                <!-- ICON play: visas när rörelsen är av -->
+                <svg
+                  class="icon icon-play"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M6 4l14 8-14 8z" />
+                </svg>
+                <span class="motion-text">
+                  <span class="motion-word">Paus</span>
+                  <span class="motion-a">A</span>
+                </span>
+              </button>
+            </li>
           </ul>
         </div>
       </nav>
@@ -750,6 +793,7 @@
         <!-- END container -->
       </section>
 
+      <!-- EDUCATIONS / TITLES & COURSES -->
       <section
         id="education"
         class="education section-small"
@@ -759,8 +803,6 @@
           <header class="text-center">
             <h2 id="education-title">Min utbildning</h2>
           </header>
-
-          <button type="button" class="course-pause">Pausa rörelsen</button>
 
           <!-- Två utbildningar bredvid varandra -->
           <div class="education-grid">
