@@ -76,7 +76,6 @@
   padding: 0 1rem 0 2.5rem; /* plats för linjen till vänster */
 
   text-align: left; /* texten i korten */
-  align-self: start; /* listan blir bara så hög som sina egna kort */
 }
 
 /* Tidslinjen: ::before är hela linjen, ::after är den som fylls på */
@@ -94,6 +93,24 @@
     var(--fill, 0) * 100%
   ); /* --fill sätts av JS: 0 = tom, 1 = full */
   border-left-color: var(--pink-700);
+}
+
+/* Lärarlistan är speglad: linjen står till höger om korten, så att de inte glider över den */
+.from-left {
+  padding: 0 2.5rem 0 1rem; /* plats för linjen till höger */
+}
+.from-left::before,
+.from-left::after {
+  left: auto; /* släpp vänsterkanten */
+  right: 0.75rem;
+}
+/* Bredvid varandra: listorna blir lika höga, och lärarkorten sprids ut så att de når hela vägen ner */
+@media (min-width: 900px) {
+  .from-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between; /* den lediga höjden delas mellan korten */
+  }
 }
 
 .course-item {
