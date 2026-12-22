@@ -1,4 +1,6 @@
-
+// ===============================
+// Projects
+// ===============================
 const projects = [
 
     {
@@ -39,6 +41,11 @@ const projects = [
     // },
 ]
 
+
+// ===============================
+// EDUCATION 
+// ===============================
+
 // Kurserna i utbildningen Systemutvecklare .NET, i tidsordning.
 // Status (Klar, Pågår, Kommer) står inte här, den räknas ut från datumen i index.js.
 // points är ett tal, så att poängen kan summeras.
@@ -57,5 +64,5 @@ const courses = [
     { name: "LIA 1", points: 60, start: "2027-03-08", end: "2027-05-28" },
     { name: "LIA 2", points: 60, start: "2027-08-30", end: "2027-11-19" },
     { name: "Examensarbete", points: 20, start: "2027-11-22", end: "2027-12-17" }
-    
+
 ];

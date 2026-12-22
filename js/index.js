@@ -316,3 +316,29 @@ projectsSlideshow.addEventListener("mouseenter", () => {
 projectsSlideshow.addEventListener("mouseleave", () => {
     projectAutoSlide = setInterval(nextProject, 6000);
 });
+
+
+
+
+
+
+
+// ===============================
+// EDUCATION — Bygg kurslistan från data.js
+// ===============================
+
+// Bygger HTML-koden för EN kurs, på samma sätt som createProjectCard gör för ett projekt.
+function createCourseItem(course) {
+    return `
+    <li class="course-item">
+      <h4 class="course-name">${course.name}</h4>
+      <p class="course-info">${course.points} poäng, ${course.start} – ${course.end}</p>
+    </li>`;
+}
+
+// Den tomma listan i index.html, där kurserna ska in.
+const courseList = document.querySelector(".course-list");
+
+// map() gör om varje kurs till HTML, och join("") sätter ihop allt till en text.
+// innerHTML går bra här, eftersom listan är tom från början.
+courseList.innerHTML = courses.map(createCourseItem).join("");
