@@ -322,23 +322,110 @@ projectsSlideshow.addEventListener("mouseleave", () => {
 
 
 
-
 // ===============================
 // EDUCATION — Bygg kurslistan från data.js
 // ===============================
 
-// Bygger HTML-koden för EN kurs, på samma sätt som createProjectCard gör för ett projekt.
+// Dagens datum som text, "2026-12-22". Det svenska formatet är samma som i data.js.
+const today = new Date().toLocaleDateString("sv-SE");
+
+// Jämför kursens datum med dagens och svarar med ett ord.
+function getCourseStatus(course) {
+    if (course.end < today) return "Klar";      // slutdagen har passerat
+    if (course.start > today) return "Kommer";  // startdagen är inte här än
+    return "Pågår";                             // allt däremellan
+}
+
+// Bygger HTML-koden för EN kurs.
 function createCourseItem(course) {
+    const status = getCourseStatus(course);
+    const isCurrent = status === "Pågår";
+
+    // "2026-12-25" blir "25 december".
+    const endText = new Date(course.end).toLocaleDateString("sv-SE", {
+        day: "numeric", month: "long", timeZone: "UTC"
+    });
+
+    // Rutorna finns bara på kursen som pågår. Annars är det en tom text.
+    const bubbles = isCurrent
+        ? `<span class="course-bubble">Här är jag nu</span>
+           <span class="course-bubble">Till ${endText}</span>`
+        : "";
+
     return `
-    <li class="course-item">
-      <h4 class="course-name">${course.name}</h4>
-      <p class="course-info">${course.points} poäng, ${course.start} – ${course.end}</p>
+    <li class="course-item${isCurrent ? " current" : ""}"${isCurrent ? ' aria-current="step"' : ""}>
+      <div class="course-card">
+        <h4 class="course-name">${course.name}</h4>
+        <p class="course-info">
+          <span class="course-status">${status}</span> · ${course.points} poäng · ${course.start} – ${course.end}
+        </p>
+        ${bubbles}
+      </div>
     </li>`;
 }
 
-// Den tomma listan i index.html, där kurserna ska in.
+// Fyll den tomma listan i index.html.
 const courseList = document.querySelector(".course-list");
-
-// map() gör om varje kurs till HTML, och join("") sätter ihop allt till en text.
-// innerHTML går bra här, eftersom listan är tom från början.
 courseList.innerHTML = courses.map(createCourseItem).join("");
+
+// ----- Korten glider in -----
+// IntersectionObserver säger till när en kurs syns på skärmen.
+// -30% = räkna inte de nedersta 30 %, så att rörelsen startar där man tittar.
+const courseObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            courseObserver.unobserve(entry.target); // bara en gång per kurs
+        }
+    });
+}, { rootMargin: "0px 0px -30% 0px" });
+
+document.querySelectorAll(".course-item").forEach(item => courseObserver.observe(item));
+
+// ----- Tidslinjen fylls på -----
+function updateCourseLine() {
+    const box = courseList.getBoundingClientRect();
+    const part = (window.innerHeight * 0.7 - box.top) / box.height;
+
+    // Håll värdet mellan 0 och 1 och skicka det till CSS som --fill.
+    courseList.style.setProperty("--fill", Math.min(1, Math.max(0, part)));
+}
+
+window.addEventListener("scroll", updateCourseLine);
+updateCourseLine();
+
+// ----- Gradienten fortsätter från kort till kort -----
+function updateCourseGradient() {
+    // Hela listans höjd, så att gradienten blir lika lång.
+    courseList.style.setProperty("--list-height", `${courseList.offsetHeight}px`);
+
+    // Hur långt ner i listan varje kort ligger.
+    document.querySelectorAll(".course-card").forEach(card => {
+        card.style.setProperty("--card-top", `${card.offsetTop}px`);
+    });
+}
+
+// Mäter om när listan ändrar storlek, till exempel när mobilen vrids. Körs också en gång från start.
+new ResizeObserver(updateCourseGradient).observe(courseList);
+
+
+
+
+
+
+
+
+
+// ----- Pausknappen -----
+const educationSection = document.querySelector(".education");
+const pauseButton = document.querySelector(".course-pause");
+
+// Pågår ingen kurs rör sig ingenting, och då behövs ingen knapp.
+pauseButton.hidden = !document.querySelector(".course-item.current");
+
+pauseButton.addEventListener("click", () => {
+    // toggle() lägger till klassen om den saknas och tar bort den om den finns.
+    // Svaret är true om klassen finns efteråt.
+    const isPaused = educationSection.classList.toggle("paused");
+    pauseButton.textContent = isPaused ? "Starta rörelsen" : "Pausa rörelsen";
+});

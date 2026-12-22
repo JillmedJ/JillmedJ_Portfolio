@@ -1,0 +1,176 @@
+/* =========================================
+   EDUCATION: tidslinje med kurser
+========================================= */
+.education {
+  overflow-x: clip; /* korten börjar utanför skärmen, utan att sidan går att scrolla i sidled */
+}
+
+/* Utbildningarna: under varandra på mobilen, bredvid varandra på större skärmar */
+.education-grid {
+  display: grid;
+  gap: 3rem;
+  width: 100%;
+  margin-top: 2rem;
+}
+.education-column {
+  min-width: 0; /* kolumnen får bli smalare än sitt innehåll */
+  text-align: center;
+}
+
+@media (min-width: 900px) {
+  .education-grid {
+    grid-template-columns: 1fr 1fr; /* två lika breda kolumner */
+  }
+}
+
+.course-list {
+  position: relative;
+  list-style: none;
+  max-width: 800px;
+  margin: 1.5rem auto;
+  padding: 0 1rem 0 2.5rem; /* plats för linjen till vänster */
+
+  text-align: left; /* texten i korten */
+}
+
+/* Tidslinjen: ::before är hela linjen, ::after är den som fylls på */
+.course-list::before,
+.course-list::after {
+  content: "";
+  position: absolute;
+  left: 0.75rem;
+  top: 0;
+  width: 4px;
+  height: 100%;
+  border-radius: 2px;
+}
+.course-list::before {
+  background: var(--pink-300);
+}
+.course-list::after {
+  background: var(--pink-700);
+  transform-origin: top;
+  transform: scaleY(var(--fill, 0)); /* --fill sätts av JS: 0 = tom, 1 = full */
+}
+
+.course-item {
+  margin-bottom: 0.75rem;
+}
+
+/* Kortet börjar till höger och osynligt. Klassen "visible" glider in det */
+.course-card {
+  position: relative; /* rutorna placeras utifrån kortet */
+  padding: 0.6rem 1.25rem;
+  border-radius: var(--border-radius-md);
+  color: var(--pink-900);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+
+  /* En enda gradient som fortsätter från kort till kort. Varje kort visar en tolftedel */
+  background-image: linear-gradient(
+    to bottom,
+    var(--yellow-100) 0%,
+    var(--yellow-300) 20%,
+    var(--yellow-400) 25%,
+    var(--pink-300) 75%,
+    var(--yellow-400) 92%,
+    var(--yellow-200) 100%
+  );
+  background-origin: border-box;
+  background-repeat: no-repeat;
+  background-size: 100% var(--list-height); /* lika hög som hela listan */
+  background-position: 0 calc(var(--card-top) * -1); /* skjuts upp till kortets plats */
+
+  opacity: 0;
+  transform: translateX(60vw);
+  transition:
+    opacity 1s,
+    transform 1s ease-out;
+}
+.course-item.visible .course-card {
+  opacity: 1;
+  transform: none;
+}
+
+.course-status {
+  font-weight: bold;
+}
+
+/* Kursen som pågår */
+.course-item.current {
+  margin: 2.25rem 0;
+}
+.current .course-card {
+  padding: 1.25rem;
+  background: var(--pink-500);
+  border: 3px solid var(--yellow-300);
+  animation: course-sway 5s ease-in-out infinite;
+  color: var(--color-white); /* vit text, eftersom kortet är mörkrosa */
+}
+@keyframes course-sway {
+  50% {
+    translate: 0 -8px; /* krockar inte med transform, som glider in kortet */
+  }
+}
+
+/* De flytande rutorna */
+.course-bubble {
+  position: absolute;
+  padding: 0.35rem 0.8rem;
+  border-radius: 14px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  background: var(--yellow-300);
+  color: var(--pink-900);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  animation: course-float 4s ease-in-out infinite;
+}
+.course-bubble:nth-of-type(1) {
+  top: -1.2rem;
+  left: 1rem;
+}
+.course-bubble:nth-of-type(2) {
+  bottom: -1.4rem;
+  right: 1rem;
+  animation-delay: -2s; /* så att rutorna inte går i takt */
+}
+@keyframes course-float {
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Pausknappen */
+.course-pause {
+  align-self: center;
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: var(--border-radius-md);
+  background: var(--pink-500);
+  color: var(--color-white);
+  font: inherit;
+  font-weight: bold;
+  cursor: pointer;
+}
+.course-pause:focus-visible {
+  outline-color: var(--pink-900); /* den gula ramen syns dåligt här */
+}
+
+/* Klassen "paused" sätts av knappen */
+.education.paused .course-card,
+.education.paused .course-bubble {
+  animation-play-state: paused;
+}
+
+/* Den som har valt mindre rörelse på sin dator */
+@media (prefers-reduced-motion: reduce) {
+  .course-card,
+  .current .course-card,
+  .course-bubble {
+    animation: none;
+    transition: none;
+  }
+  .course-card {
+    opacity: 1;
+    transform: none;
+  }
+}
