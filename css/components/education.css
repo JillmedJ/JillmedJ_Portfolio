@@ -19,6 +19,8 @@
 
 /* Rutan högst upp i varje utbildning, samma stil som namnrutan i hero */
 .education-head {
+  display: flex;
+  flex-direction: column;
   padding: 1.25rem 1.5rem;
   border-radius: var(--border-radius-md);
   background: var(--pink-600);
@@ -35,7 +37,8 @@
 
 /* Till exempel "190 av 400 poäng klara" */
 .course-points {
-  margin-top: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
   color: var(--yellow-300);
   font-weight: bold;
 }
@@ -73,6 +76,7 @@
   padding: 0 1rem 0 2.5rem; /* plats för linjen till vänster */
 
   text-align: left; /* texten i korten */
+  align-self: start; /* listan blir bara så hög som sina egna kort */
 }
 
 /* Tidslinjen: ::before är hela linjen, ::after är den som fylls på */
@@ -82,17 +86,14 @@
   position: absolute;
   left: 0.75rem;
   top: 0;
-  width: 4px;
   height: 100%;
-  border-radius: 2px;
-}
-.course-list::before {
-  background: var(--pink-300);
+  border-left: 6px solid var(--pink-300); /* linjens bredd och färg */
 }
 .course-list::after {
-  background: var(--pink-700);
-  transform-origin: top;
-  transform: scaleY(var(--fill, 0)); /* --fill sätts av JS: 0 = tom, 1 = full */
+  height: calc(
+    var(--fill, 0) * 100%
+  ); /* --fill sätts av JS: 0 = tom, 1 = full */
+  border-left-color: var(--pink-700);
 }
 
 .course-item {
@@ -128,6 +129,34 @@
     opacity 1s,
     transform 1s ease-out;
 }
+
+/* Kortets översta rad: namnet till vänster och poängen till höger */
+.course-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline; /* texterna står på samma linje */
+  gap: 1rem;
+}
+.course-credits {
+  font-size: 1.1rem;
+  font-weight: bold;
+  white-space: nowrap; /* "40 poäng" delas aldrig på två rader */
+}
+
+/* Terminens kurser, en per rad */
+.term-courses {
+  margin: 0;
+  padding-left: 1.25rem; /* plats för punkterna */
+  list-style: disc;
+  font-size: 1.1rem; /* samma storlek som texten i .NET-korten */
+  line-height: 1.8; /* luftigare rader, så att kolumnerna blir ungefär lika höga */
+}
+
+/* Lärarlistan glider in från vänster i stället */
+.from-left .course-card {
+  transform: translateX(-60vw);
+}
+
 .course-item.visible .course-card {
   opacity: 1;
   transform: none;

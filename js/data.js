@@ -66,3 +66,18 @@ const courses = [
     { name: "Examensarbete", points: 20, start: "2027-11-22", end: "2027-12-17" }
 
 ];
+
+// Lärarutbildningen: ett kort per termin, med terminens kurser i en egen lista.
+// VFU = verksamhetsförlagd utbildning (praktik).
+const teacherTerms = [
+
+    { name: "Våren 2018", points: 30, content: ["Lärande och utveckling", "Svenska I", "Matematik I", "VFU 1"] },
+    { name: "Hösten 2018", points: 30, content: ["Engelska"] },
+    { name: "Våren 2019", points: 30, content: ["Svenska II", "Matematik II"] },
+    { name: "Hösten 2019", points: 30, content: ["Utbildningens framväxt och villkor", "Ledarskap", "VFU 2"] },
+    { name: "Våren 2020", points: 30, content: ["Samhällsorienterande ämnen"] },
+    { name: "Hösten 2020", points: 30, content: ["VFU 3", "Självständigt arbete 1"] },
+    { name: "Våren 2021", points: 30, content: ["Läroplansteori och didaktik", "Specialpedagogik", "Mångfald och lärande", "Bedömning och utvärdering"] },
+    { name: "Hösten 2021", points: 30, content: ["Matematik III", "Svenska III", "Självständigt arbete 2"] }
+
+];

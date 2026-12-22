@@ -355,36 +355,65 @@ function createCourseItem(course) {
     return `
     <li class="course-item${isCurrent ? " current" : ""}"${isCurrent ? ' aria-current="step"' : ""}>
       <div class="course-card">
-        <h4 class="course-name">${course.name}</h4>
-        <p class="course-info">
-          <span class="course-status">${status}</span> · ${course.points} poäng · ${course.start} – ${course.end}
-        </p>
+      <div class="course-top">
+      <h4 class="course-name">${course.name}</h4>
+      <span class="course-credits">${course.points} poäng</span>
+    </div>
+    <p class="course-info">
+      <span class="course-status">${status}</span> · ${course.start} – ${course.end}
+    </p>
         ${bubbles}
       </div>
     </li>`;
 }
 
-// Fyll den tomma listan i index.html.
-const courseList = document.querySelector(".course-list");
-courseList.innerHTML = courses.map(createCourseItem).join("");
+// Bygger HTML-koden för EN termin i lärarutbildningen.
+function createTermItem(term) {
+    return `
+    <li class="course-item">
+      <div class="course-card">
+      <div class="course-top">
+      <h4 class="course-name">${term.name}</h4>
+      <span class="course-credits">${term.points} hp</span>
+    </div>
+        <ul class="term-courses">
+          ${term.content.map(name => `<li>${name}</li>`).join("")}
+        </ul>
+      </div>
+    </li>`;
+}
+
+// Fyll de tomma listorna i index.html.
+const dotnetList = document.querySelector("#dotnet-list");
+const teacherList = document.querySelector("#teacher-list");
+dotnetList.innerHTML = courses.map(createCourseItem).join("");
+teacherList.innerHTML = teacherTerms.map(createTermItem).join("");
+
+// Båda listorna, för det som ska fungera likadant i dem.
+const courseLists = document.querySelectorAll(".course-list");
 
 // ----- Klara poäng -----
-// Summerar poängen i en lista med kurser. Motsvarar Sum(c => c.Points) i C#.
+// Summerar poängen i en lista. Motsvarar Sum(c => c.Points) i C#.
 function sumPoints(list) {
     return list.reduce((sum, course) => sum + course.points, 0); // 0 = startvärdet
 }
 
+// Skriver poängen och fyller stapeln i rutan ovanför en lista.
+function showPoints(list, done, total, unit) {
+    // closest går uppåt till kolumnen, querySelector letar sedan nedåt i den.
+    const text = list.closest(".education-column").querySelector(".course-points");
+    text.textContent = `${done} av ${total} ${unit} klara`;
+
+    // Andelen klara poäng, 0 till 1, skickas till CSS som --done. 190 / 400 = 0,475
+    text.style.setProperty("--done", done / total);
+}
+
 // filter motsvarar Where i C#: behåll bara de klara kurserna.
 const doneCourses = courses.filter(course => getCourseStatus(course) === "Klar");
+showPoints(dotnetList, sumPoints(doneCourses), sumPoints(courses), "poäng");
 
-const donePoints = sumPoints(doneCourses);
-const totalPoints = sumPoints(courses);
-
-const coursePoints = document.querySelector(".course-points");
-coursePoints.textContent = `${donePoints} av ${totalPoints} poäng klara`;
-
-// Andelen klara poäng, 0 till 1, skickas till CSS som --done. 190 / 400 = 0,475
-coursePoints.style.setProperty("--done", donePoints / totalPoints);
+// Lärarutbildningen är avslutad, så alla poäng är klara.
+showPoints(teacherList, sumPoints(teacherTerms), sumPoints(teacherTerms), "högskolepoäng");
 
 // ----- Korten glider in -----
 // IntersectionObserver säger till när en kurs syns på skärmen.
@@ -400,31 +429,37 @@ const courseObserver = new IntersectionObserver((entries) => {
 
 document.querySelectorAll(".course-item").forEach(item => courseObserver.observe(item));
 
-// ----- Tidslinjen fylls på -----
-function updateCourseLine() {
-    const box = courseList.getBoundingClientRect();
-    const part = (window.innerHeight * 0.7 - box.top) / box.height;
+// ----- Tidslinjerna fylls på -----
+function updateCourseLines() {
+    courseLists.forEach(list => {
+        const box = list.getBoundingClientRect();
+        const part = (window.innerHeight * 0.7 - box.top) / box.height;
 
-    // Håll värdet mellan 0 och 1 och skicka det till CSS som --fill.
-    courseList.style.setProperty("--fill", Math.min(1, Math.max(0, part)));
-}
-
-window.addEventListener("scroll", updateCourseLine);
-updateCourseLine();
-
-// ----- Gradienten fortsätter från kort till kort -----
-function updateCourseGradient() {
-    // Hela listans höjd, så att gradienten blir lika lång.
-    courseList.style.setProperty("--list-height", `${courseList.offsetHeight}px`);
-
-    // Hur långt ner i listan varje kort ligger.
-    document.querySelectorAll(".course-card").forEach(card => {
-        card.style.setProperty("--card-top", `${card.offsetTop}px`);
+        // Håll värdet mellan 0 och 1 och skicka det till CSS som --fill.
+        list.style.setProperty("--fill", Math.min(1, Math.max(0, part)));
     });
 }
 
-// Mäter om när listan ändrar storlek, till exempel när mobilen vrids. Körs också en gång från start.
-new ResizeObserver(updateCourseGradient).observe(courseList);
+window.addEventListener("scroll", updateCourseLines);
+updateCourseLines();
+
+// ----- Gradienten fortsätter från kort till kort -----
+function updateCourseGradients() {
+    courseLists.forEach(list => {
+        // Hela listans höjd, så att gradienten blir lika lång.
+        list.style.setProperty("--list-height", `${list.offsetHeight}px`);
+
+        // Hur långt ner i listan varje kort ligger.
+        list.querySelectorAll(".course-card").forEach(card => {
+            card.style.setProperty("--card-top", `${card.offsetTop}px`);
+        });
+    });
+}
+
+// Mäter om när någon av listorna ändrar storlek, till exempel när mobilen vrids.
+const listObserver = new ResizeObserver(updateCourseGradients);
+courseLists.forEach(list => listObserver.observe(list));
+
 
 
 
