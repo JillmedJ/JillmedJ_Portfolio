@@ -653,8 +653,22 @@
             <!-- Projektkorten byggs med JavaScript från js/data.js (se js/index.js) -->
 
             <!-- Navigationspilar till att byta project-cards -->
-            <div class="project-prev" onclick="prevProject()">❮</div>
-            <div class="project-next" onclick="nextProject()">❯</div>
+            <button
+              type="button"
+              class="project-prev"
+              onclick="prevProject()"
+              aria-label="Föregående projekt"
+            >
+              ❮
+            </button>
+            <button
+              type="button"
+              class="project-next"
+              onclick="nextProject()"
+              aria-label="Nästa projekt"
+            >
+              ❯
+            </button>
 
             <!-- Pagination till korten -->
             <div class="project-dots"></div>
@@ -1001,8 +1015,22 @@
             <!-- Fler cards här -->
 
             <!-- Navigation arrows -->
-            <a class="testimonial-prev" onclick="prevTestimonial()">&#10094;</a>
-            <a class="testimonial-next" onclick="nextTestimonial()">&#10095;</a>
+            <button
+              type="button"
+              class="testimonial-prev"
+              onclick="prevTestimonial()"
+              aria-label="Föregående omdöme"
+            >
+              &#10094;
+            </button>
+            <button
+              type="button"
+              class="testimonial-next"
+              onclick="nextTestimonial()"
+              aria-label="Nästa omdöme"
+            >
+              &#10095;
+            </button>
 
             <div class="testimonial-dots"></div>
           </div>

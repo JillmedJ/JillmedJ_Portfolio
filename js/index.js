@@ -67,8 +67,13 @@ const testimonialDotsContainer = document.querySelector(".testimonial-dots");
 
 // Skapa en dot för varje slide
 testimonialSlides.forEach((_, index) => {
-    const dot = document.createElement("div");
+    const dot = document.createElement("button"); // button i stället för div, så att den får fokus med Tab
+
+    dot.type = "button";                        // skickar aldrig ett formulär
     dot.classList.add("testimonial-dot");
+
+    dot.setAttribute("aria-label", `Visa omdöme ${index + 1} av ${testimonialSlides.length}`);
+    
     dot.addEventListener("click", () => {
         testimonialIndex = index;
         showTestimonialSlide(testimonialIndex);
@@ -80,8 +85,14 @@ testimonialSlides.forEach((_, index) => {
 // Uppdatera dots när slide ändras
 function updateTestimonialDots() {
     const dots = document.querySelectorAll(".testimonial-dot");
-    dots.forEach(dot => dot.classList.remove("active"));
-    dots[testimonialIndex].classList.add("active");
+
+    dots.forEach(dot => {
+        dot.classList.remove("active");       // tar bort färgen från alla prickar
+        dot.removeAttribute("aria-current");  // och markeringen för skärmläsaren
+    });
+
+    dots[testimonialIndex].classList.add("active");              // färgen: för den som ser
+    dots[testimonialIndex].setAttribute("aria-current", "true"); // samma sak för den som lyssnar
 }
 
 // Kör en gång vid start
@@ -233,8 +244,13 @@ const projectDotsContainer = document.querySelector(".project-dots");
 
 // Skapa en dot för varje slide
 projectsSlides.forEach((_, index) => {
-    const dot = document.createElement("div");
-    dot.classList.add("project-dot");
+    const dot = document.createElement("button"); // button i stället för div, så att den får fokus med Tab
+    dot.type = "button";                          // skickar aldrig ett formulär
+    dot.classList.add("project-dot");             
+
+    // Texten som skärmläsaren läser upp, till exempel "Visa projekt 2 av 3".
+    // index börjar på 0, därför + 1. Backticks och ${ } fungerar som $"{ }" i C#.
+    dot.setAttribute("aria-label", `Visa projekt ${index + 1} av ${projectsSlides.length}`);
 
     dot.addEventListener("click", () => {
         projectIndex = index;
@@ -248,8 +264,14 @@ projectsSlides.forEach((_, index) => {
 // Uppdatera dots när slide ändras
 function updateProjectDots() {
     const dots = document.querySelectorAll(".project-dot");
-    dots.forEach(dot => dot.classList.remove("active"));
-    dots[projectIndex].classList.add("active");
+
+    dots.forEach(dot => {
+        dot.classList.remove("active");       // tar bort färgen från alla prickar
+        dot.removeAttribute("aria-current");  // och markeringen för skärmläsaren
+    });
+
+    dots[projectIndex].classList.add("active");              // färgen: för den som ser
+    dots[projectIndex].setAttribute("aria-current", "true"); // samma sak för den som lyssnar
 }
 
 // Kör en gång vid start
